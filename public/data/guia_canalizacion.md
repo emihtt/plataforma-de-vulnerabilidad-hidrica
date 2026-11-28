@@ -122,7 +122,7 @@
 
 **Qué no es denunciable o pide cautela**
 - Ollas que solo juntan agua de lluvia y no están sobre un arroyo.
-- Bordos tradicionales para que beba el ganado. No está claro dónde termina una olla permitida y dónde empieza una obra que requiere concesión: describe lo que ves y deja que Conagua lo determine.
+- **Bordos para que beba el ganado:** no todos los bordos necesitan el mismo permiso. Si no sabes si este lo tiene, describe lo que ves y la autoridad revisará si requería autorización.
 - Obras que ya tienen título de concesión.
 - Un año muy lluvioso también hace aparecer agua nueva en las imágenes. Una diferencia entre fechas no prueba por sí sola que haya una obra.
 
