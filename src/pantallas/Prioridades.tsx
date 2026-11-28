@@ -6,6 +6,7 @@ import { COLOR_CLASE, COMPONENTES, pesosIguales } from '../lib/indice'
 import { useControlesPesos } from '../lib/useControlesPesos'
 import ControlesTerritorio from '../componentes/ControlesTerritorio'
 import ListaUnidades from '../componentes/ListaUnidades'
+import PanelSensibilidad from '../componentes/PanelSensibilidad'
 import PesosUnidades from '../componentes/PesosUnidades'
 
 function sinAcentos(t: string): string {
@@ -163,6 +164,8 @@ export default function Prioridades() {
         </Boton>
       </Tarjeta>
       </div>
+
+      <PanelSensibilidad pesosCambiados={cambiado} />
 
       <details className="rounded-xl border border-borde p-4"><summary className="cursor-pointer font-extrabold">Ejercicio opcional de presupuesto · sin costos validados</summary>
       <Tarjeta titulo="Explorar un supuesto de costo">
