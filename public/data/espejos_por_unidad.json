@@ -1,122 +1,122 @@
 [
-  {
-    "id_unidad": "hb6-7060849640",
-    "anio_base": 2019,
-    "n_espejos_base": 793,
-    "ha_base": 8943.409,
-    "n_espejos_2026": 824,
-    "ha_2026": 8722.325,
-    "dif_n": 31,
-    "dif_ha": -221.084
-  },
-  {
-    "id_unidad": "hb12-7120841810",
-    "anio_base": 2019,
-    "n_espejos_base": 0,
-    "ha_base": 0,
-    "n_espejos_2026": 9,
-    "ha_2026": 13.236,
-    "dif_n": 9,
-    "dif_ha": 13.236
-  },
-  {
-    "id_unidad": "hb12-7120842100",
-    "anio_base": 2019,
-    "n_espejos_base": 0,
-    "ha_base": 0,
-    "n_espejos_2026": 7,
-    "ha_2026": 13.272,
-    "dif_n": 7,
-    "dif_ha": 13.272
-  },
-  {
-    "id_unidad": "hb12-7120843250",
-    "anio_base": 2019,
-    "n_espejos_base": 6,
-    "ha_base": 3.826,
-    "n_espejos_2026": 10,
-    "ha_2026": 6.47,
-    "dif_n": 4,
-    "dif_ha": 2.644
-  },
-  {
-    "id_unidad": "hb12-7120841820",
-    "anio_base": 2019,
-    "n_espejos_base": 4,
-    "ha_base": 1.06,
-    "n_espejos_2026": 7,
-    "ha_2026": 13.272,
-    "dif_n": 3,
-    "dif_ha": 12.212
-  },
-  {
-    "id_unidad": "hb12-7120841850",
-    "anio_base": 2019,
-    "n_espejos_base": 6,
-    "ha_base": 1819.751,
-    "n_espejos_2026": 8,
-    "ha_2026": 15.8,
-    "dif_n": 2,
-    "dif_ha": -1803.951
-  },
-  {
-    "id_unidad": "hb12-7120843550",
-    "anio_base": 2019,
-    "n_espejos_base": 6,
-    "ha_base": 4.429,
-    "n_espejos_2026": 8,
-    "ha_2026": 15.8,
-    "dif_n": 2,
-    "dif_ha": 11.371
-  },
-  {
-    "id_unidad": "hb12-7120841740",
-    "anio_base": 2019,
-    "n_espejos_base": 5,
-    "ha_base": 18.152,
-    "n_espejos_2026": 4,
-    "ha_2026": 1.053,
-    "dif_n": -1,
-    "dif_ha": -17.099
-  },
-  {
-    "id_unidad": "hb12-7120843500",
-    "anio_base": 2019,
-    "n_espejos_base": 5,
-    "ha_base": 15.33,
-    "n_espejos_2026": 4,
-    "ha_2026": 1.42,
-    "dif_n": -1,
-    "dif_ha": -13.91
-  },
-  {
-    "id_unidad": "hb12-7121203040",
-    "anio_base": 2019,
-    "n_espejos_base": 9,
-    "ha_base": 8.039,
-    "n_espejos_2026": 4,
-    "ha_2026": 1.42,
-    "dif_n": -5,
-    "dif_ha": -6.619
-  },
-  {
-    "id_unidad": "hb12-7120842170",
-    "anio_base": 2019,
-    "n_espejos_base": 10,
-    "ha_base": 54.942,
-    "n_espejos_2026": 4,
-    "ha_2026": 1.053,
-    "dif_n": -6,
-    "dif_ha": -53.889
-  },
-  {
-    "id_unidad": "hb12-7121202440",
-    "anio_base": 2019,
-    "n_espejos_base": 14,
-    "ha_base": 37.972,
-    "n_espejos_2026": 7,
-    "ha_2026": 1805.245,
-    "dif_n": -7,
-    "dif_ha": 1767.273
-  }
+    {
+        "id_unidad": "hb6-7060849640",
+        "anio_base": 2019,
+        "n_espejos_base": 793,
+        "ha_base": 8943.409,
+        "n_espejos_2026": 824,
+        "ha_2026": 8722.325,
+        "dif_n": 31,
+        "dif_ha": -221.084
+    },
+    {
+        "id_unidad": "hb12-7120841740",
+        "anio_base": 2019,
+        "n_espejos_base": 5,
+        "ha_base": 18.152,
+        "n_espejos_2026": 7,
+        "ha_2026": 13.272,
+        "dif_n": 2,
+        "dif_ha": -4.88
+    },
+    {
+        "id_unidad": "hb12-7120841810",
+        "anio_base": 2019,
+        "n_espejos_base": 0,
+        "ha_base": 0.0,
+        "n_espejos_2026": 0,
+        "ha_2026": 0.0,
+        "dif_n": 0,
+        "dif_ha": 0.0
+    },
+    {
+        "id_unidad": "hb12-7120841820",
+        "anio_base": 2019,
+        "n_espejos_base": 4,
+        "ha_base": 1.06,
+        "n_espejos_2026": 8,
+        "ha_2026": 5.409,
+        "dif_n": 4,
+        "dif_ha": 4.349
+    },
+    {
+        "id_unidad": "hb12-7120841850",
+        "anio_base": 2019,
+        "n_espejos_base": 6,
+        "ha_base": 1819.751,
+        "n_espejos_2026": 7,
+        "ha_2026": 1805.245,
+        "dif_n": 1,
+        "dif_ha": -14.506
+    },
+    {
+        "id_unidad": "hb12-7120842100",
+        "anio_base": 2019,
+        "n_espejos_base": 0,
+        "ha_base": 0.0,
+        "n_espejos_2026": 4,
+        "ha_2026": 1.053,
+        "dif_n": 4,
+        "dif_ha": 1.053
+    },
+    {
+        "id_unidad": "hb12-7120842170",
+        "anio_base": 2019,
+        "n_espejos_base": 10,
+        "ha_base": 54.942,
+        "n_espejos_2026": 9,
+        "ha_2026": 13.236,
+        "dif_n": -1,
+        "dif_ha": -41.706
+    },
+    {
+        "id_unidad": "hb12-7120843250",
+        "anio_base": 2019,
+        "n_espejos_base": 6,
+        "ha_base": 3.826,
+        "n_espejos_2026": 13,
+        "ha_2026": 9.04,
+        "dif_n": 7,
+        "dif_ha": 5.214
+    },
+    {
+        "id_unidad": "hb12-7120843500",
+        "anio_base": 2019,
+        "n_espejos_base": 5,
+        "ha_base": 15.33,
+        "n_espejos_2026": 8,
+        "ha_2026": 15.8,
+        "dif_n": 3,
+        "dif_ha": 0.47
+    },
+    {
+        "id_unidad": "hb12-7120843550",
+        "anio_base": 2019,
+        "n_espejos_base": 6,
+        "ha_base": 4.429,
+        "n_espejos_2026": 4,
+        "ha_2026": 1.42,
+        "dif_n": -2,
+        "dif_ha": -3.009
+    },
+    {
+        "id_unidad": "hb12-7121202440",
+        "anio_base": 2019,
+        "n_espejos_base": 14,
+        "ha_base": 37.972,
+        "n_espejos_2026": 22,
+        "ha_2026": 36.125,
+        "dif_n": 8,
+        "dif_ha": -1.847
+    },
+    {
+        "id_unidad": "hb12-7121203040",
+        "anio_base": 2019,
+        "n_espejos_base": 9,
+        "ha_base": 8.039,
+        "n_espejos_2026": 10,
+        "ha_2026": 6.47,
+        "dif_n": 1,
+        "dif_ha": -1.569
+    }
 ]
