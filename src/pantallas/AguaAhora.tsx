@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import EmbalseSatelite from '../componentes/EmbalseSatelite'
 import { Aviso, Pie, Semaforo, Supuesto, Tarjeta } from '../componentes/ui'
 import { useEstado } from '../lib/contexto'
 import type { PuntoPresa } from '../lib/datos'
@@ -99,6 +100,8 @@ export default function AguaAhora() {
           <p className="m-0 text-gris">Sin dato de la presa.</p>
         )}
       </Tarjeta>
+
+      <EmbalseSatelite />
 
       <Tarjeta titulo="Lluvia: últimos 30 días y pronóstico">
         {lluvia.estado === 'guardado' && consultado && (

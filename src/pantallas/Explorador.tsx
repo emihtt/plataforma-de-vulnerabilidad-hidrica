@@ -4,8 +4,10 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import Mapa from './Mapa'
 import ControlesTerritorio from '../componentes/ControlesTerritorio'
+import { LeyendaEspejos, LineaEspejos, PanelEspejos } from '../componentes/Espejos'
 import { useEstado } from '../lib/contexto'
 import { rutaDatos } from '../lib/datos'
+import { COLOR_SIN_DATO, coloresPorUnidad, useEspejos } from '../lib/espejos'
 import { lineaBase, territorios } from '../lib/territorios'
 import { num, pct } from '../lib/formato'
 maplibregl.setWorkerUrl(urlWorker)
@@ -18,6 +20,12 @@ function MapaUnidades() {
   const visibles = unidades.filter((t) => t.nombre.toLowerCase().includes(busca.toLowerCase()) || t.id.includes(busca))
   const seleccion = unidades.find((t) => t.id === unidad), base = seleccion ? lineaBase(seleccion) : null
   const elegir = useRef(seleccionarTerritorio); elegir.current = seleccionarTerritorio
+  // Espejos de agua detectados (exploratorio): dato agregado por unidad; el color del mapa es opcional y empieza apagado.
+  const espejos = useEspejos(), [colorear, setColorear] = useState(false)
+  const filasEspejos = useMemo(() => new Map((espejos ?? []).map((e) => [e.id_unidad, e])), [espejos])
+  const coloresEspejos = useMemo(() => coloresPorUnidad(unidades.flatMap((u) => filasEspejos.get(u.id) ?? [])), [unidades, filasEspejos])
+  const puedeColorear = !fallo && unidades.length > 1 && coloresEspejos.size > 0 // con una sola unidad no hay nada que comparar
+  const capaEspejos = colorear && puedeColorear
   useEffect(() => {
     if (!caja.current) return
     const puntos = datos.localidades.map((l) => [l.lon, l.lat] as [number, number])
@@ -46,7 +54,6 @@ function MapaUnidades() {
     const m = mapa.current
     if (!m) return
     const actualizar = () => {
-      if (m.getLayer('unidad-fill')) m.setPaintProperty('unidad-fill', 'fill-color', ['case', ['==', ['get', 'id'], unidad ?? ''], '#2d9b7f', '#c0dfd1'])
       const bounds = new maplibregl.LngLatBounds()
       if (completa) {
         const recorrer = (c: unknown) => {
@@ -60,7 +67,30 @@ function MapaUnidades() {
     if (m.isStyleLoaded()) actualizar(); else m.once('load', actualizar)
     return () => { m.off('load', actualizar) }
   }, [unidad, completa, datos, seleccion, unidades])
-  return <div className="hydro-workspace"><aside className="hydro-sidebar"><h1>{escala === 'cuenca' ? 'Cuencas' : 'Microcuencas'} · modelo</h1><p>Unidades HydroBASINS nivel {escala === 'cuenca' ? 6 : 12}. No equivalen a delimitaciones oficiales mexicanas.</p><label className="field">Buscar unidad<input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o identificador" /></label><div className="hydro-unit-list">{visibles.map((t) => <button key={t.id} type="button" aria-pressed={unidad === t.id} onClick={() => seleccionarTerritorio(escala, t.id)}><strong>{t.nombre}</strong><span>{t.localidades.length} localidades del piloto</span></button>)}</div>{!visibles.length && <p>Sin coincidencias.</p>}{seleccion && base && <section className="selected-unit"><h2>{seleccion.nombre}</h2><p>{base.conDatos} de {base.totalLocalidades} localidades con datos de servicios.</p><strong>{num(base.agua.valor)} viviendas sin agua entubada · {pct(base.agua.proporcion)}</strong><button type="button" className="primary-action" onClick={() => abrirTerritorio(seleccion.id)}>Abrir línea base y ficha →</button></section>}<div className="workspace-actions"><button type="button" className="text-action" onClick={() => setCompleta((v) => !v)}>{completa ? 'Volver al área piloto' : 'Ver extensión completa'}</button><button type="button" className="text-action" onClick={() => ir('prioridades')}>Ver prioridades</button></div><p className="workspace-note">Línea discontinua: municipio. Los datos estadísticos cubren solo Valle de Bravo; no toda la unidad hidrográfica.</p></aside><div className="hydro-map"><div ref={caja} className="map-canvas" role="application" aria-label={`Mapa de ${escala}s modeladas`} />{fallo && <p className="map-error">El mapa gráfico no está disponible. Las unidades y sus fichas siguen accesibles en la lista.</p>}<div className="hydro-map-key">Límite verde: unidad modelada · puntos: localidades censales<br />Fuente y edición visibles en cada ficha. No es un diagnóstico.</div></div></div>
+  // Color de las unidades: la selección de siempre o, si se pide, la superficie de espejos detectada por unidad.
+  // Va aparte del encuadre para que activar la capa no mueva el mapa.
+  useEffect(() => {
+    const m = mapa.current
+    if (!m) return
+    const pintar = () => {
+      if (!m.getLayer('unidad-fill') || !m.getLayer('unidad-borde')) return
+      const elegida: maplibregl.ExpressionSpecification = ['==', ['get', 'id'], unidad ?? '']
+      if (capaEspejos) {
+        m.setPaintProperty('unidad-fill', 'fill-color', ['match', ['get', 'id'], ...[...coloresEspejos].flat(), COLOR_SIN_DATO] as unknown as maplibregl.ExpressionSpecification)
+        m.setPaintProperty('unidad-fill', 'fill-opacity', 1)
+        m.setPaintProperty('unidad-borde', 'line-color', ['case', elegida, '#142d2a', '#157462'])
+        m.setPaintProperty('unidad-borde', 'line-width', ['case', elegida, 4, 1.5])
+      } else {
+        m.setPaintProperty('unidad-fill', 'fill-color', ['case', elegida, '#2d9b7f', '#c0dfd1'])
+        m.setPaintProperty('unidad-fill', 'fill-opacity', .4)
+        m.setPaintProperty('unidad-borde', 'line-color', '#157462')
+        m.setPaintProperty('unidad-borde', 'line-width', 2)
+      }
+    }
+    if (m.getLayer('unidad-fill')) pintar(); else m.once('load', pintar)
+    return () => { m.off('load', pintar) }
+  }, [unidad, unidades, capaEspejos, coloresEspejos])
+  return <div className="hydro-workspace"><aside className="hydro-sidebar"><h1>{escala === 'cuenca' ? 'Cuencas' : 'Microcuencas'} · modelo</h1><p>Unidades HydroBASINS nivel {escala === 'cuenca' ? 6 : 12}. No equivalen a delimitaciones oficiales mexicanas.</p><label className="field">Buscar unidad<input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o identificador" /></label><div className="hydro-unit-list">{visibles.map((t) => <button key={t.id} type="button" aria-pressed={unidad === t.id} onClick={() => seleccionarTerritorio(escala, t.id)}><strong>{t.nombre}</strong><span>{t.localidades.length} localidades del piloto</span></button>)}</div>{!visibles.length && <p>Sin coincidencias.</p>}{seleccion && base && <section className="selected-unit"><h2>{seleccion.nombre}</h2><p>{base.conDatos} de {base.totalLocalidades} localidades con datos de servicios.</p><strong>{num(base.agua.valor)} viviendas sin agua entubada · {pct(base.agua.proporcion)}</strong>{filasEspejos.has(seleccion.id) && <LineaEspejos fila={filasEspejos.get(seleccion.id)!} />}<button type="button" className="primary-action" onClick={() => abrirTerritorio(seleccion.id)}>Abrir línea base y ficha →</button></section>}<PanelEspejos unidades={unidades} filas={filasEspejos} colorear={colorear} alColorear={setColorear} conMapa={puedeColorear} /><div className="workspace-actions"><button type="button" className="text-action" onClick={() => setCompleta((v) => !v)}>{completa ? 'Volver al área piloto' : 'Ver extensión completa'}</button><button type="button" className="text-action" onClick={() => ir('prioridades')}>Ver prioridades</button></div><p className="workspace-note">Línea discontinua: municipio. Los datos estadísticos cubren solo Valle de Bravo; no toda la unidad hidrográfica.</p></aside><div className="hydro-map"><div ref={caja} className="map-canvas" role="application" aria-label={`Mapa de ${escala}s modeladas`} />{fallo && <p className="map-error">El mapa gráfico no está disponible. Las unidades y sus fichas siguen accesibles en la lista.</p>}<div className="hydro-map-key">{capaEspejos && <LeyendaEspejos haySinDato={unidades.some((u) => !coloresEspejos.has(u.id))} />}Límite verde: unidad modelada · puntos: localidades censales<br />Fuente y edición visibles en cada ficha. No es un diagnóstico.</div></div></div>
 }
 
 export default function Explorador() {

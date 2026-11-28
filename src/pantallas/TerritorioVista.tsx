@@ -2,6 +2,7 @@ import { useEstado } from '../lib/contexto'
 import { lineaBase, NOMBRE_ESCALA, territorios } from '../lib/territorios'
 import { num, pct } from '../lib/formato'
 import { Dato, Pie, Tarjeta } from '../componentes/ui'
+import { TarjetaEspejos } from '../componentes/Espejos'
 import { COMPONENTES } from '../lib/indice'
 import { proyectoEnSeleccion } from '../lib/proyectos'
 
@@ -17,6 +18,7 @@ export default function TerritorioVista() {
     <Tarjeta titulo="Criterios activos de esta exploración"><ul>{COMPONENTES.filter((c) => variables.includes(c.clave)).map((c) => <li key={c.clave}>{c.nombre}: {Math.round(pesos[c.clave] * 100)} % · {c.detalle}</li>)}</ul><Pie>Prioridad relativa preliminar, no diagnóstico absoluto ni selección automática de tecnología. Esta ficha es un insumo inicial, no una propuesta técnica validada.</Pie></Tarjeta>
     <Tarjeta titulo="Localidades que aportan a esta ficha"><ul className="locality-chips">{t.localidades.map((l) => <li key={l.cvegeo}><button type="button" onClick={() => abrirFicha(l.cvegeo)}>{l.nombre}{l.enmascarada ? ' · servicios no publicados' : ''}</button></li>)}</ul></Tarjeta>
     <Tarjeta titulo="Proyectos asociados en esta demostración"><p>{proyectos.length ? `${proyectos.length} registros asociados; no representan una cobertura garantizada.` : 'No hay proyectos visibles asociados a esta selección.'}</p>{proyectos.map((p) => <p key={p.id}><strong>{p.nombre}</strong> · {p.ejemplo ? 'Simulación: metas y dinero ilustrativos' : 'Registro local sin verificar'}</p>)}<button type="button" className="text-action no-print" onClick={() => ir('proyectos')}>Consultar proyectos del territorio →</button></Tarjeta>
+    {escala !== 'localidad' && <TarjetaEspejos idUnidad={t.id} />}
     <Tarjeta titulo="Fuentes y alcance"><p>INEGI: Censo de Población y Vivienda 2020. Los datos describen únicamente las localidades del municipio de Valle de Bravo incluidas en esta unidad; no la población total de la cuenca o microcuenca.</p>{escala !== 'localidad' && <><p>{datos.hidricas?.limites}</p><p>Lehner, B. y Grill, G. (2013). HydroBASINS / HydroSHEDS, WWF. Geometría WGS84; adscripción por punto censal, sin repartir población por superficie.</p><a href="https://www.hydrosheds.org/products/hydrobasins" target="_blank" rel="noreferrer">Documentación del modelo</a></>}<p>Faltan validación científica, contraste comunitario y datos actuales antes de tomar decisiones reales. La ficha no acredita financiamiento ni alianzas.</p></Tarjeta>
   </article>
 }
