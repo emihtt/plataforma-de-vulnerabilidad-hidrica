@@ -1,7 +1,7 @@
 {
-  "source_commit": "c2267da10bceb1726dd860f0f4833fe2c6f00632",
-  "workflow_run": "https://github.com/emihtt/plataforma-de-vulnerabilidad-hidrica/actions/runs/43626267711",
+  "source_commit": "e4ee1f9a42f51cb568c7f7a20d6777901ad7ce80",
+  "workflow_run": "https://github.com/emihtt/plataforma-de-vulnerabilidad-hidrica/actions/runs/46472558015",
   "validation": "passed",
-  "index_sha256": "71defd03f7f0425429d996016c6dbf9f0717abae21b6216991a066ee463f4669",
-  "service_worker_sha256": "4e9d526ed75da212c1d8d638c59f88ba3058bcf46420e9b0ab6e636e9de865fa"
+  "index_sha256": "eeb5b2fc52464cc67dd2745b65be187a34017001b2cc62bf2abd25df8303f295",
+  "service_worker_sha256": "168dffaaf0914dcbc538ba706a6a9fb412583184f7f19d7261a0df2736f0fc5a"
 }

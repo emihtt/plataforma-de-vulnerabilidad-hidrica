@@ -1,0 +1,1020 @@
+{
+ "version": "0.1",
+ "estado": "exploratorio",
+ "nota": "Mide cuánto depende el orden de los pesos. No valida el índice. Pesos base: supuesto por validar.",
+ "parametros": {
+  "pesos_base": {
+   "sin_agua_entubada": 0.35,
+   "marginacion": 0.2,
+   "aislamiento": 0.15,
+   "sin_almacenamiento": 0.1,
+   "sin_drenaje": 0.1,
+   "hogares_indigenas": 0.1
+  },
+  "top": 10,
+  "umbral_estable": 0.8,
+  "simulaciones": 1000,
+  "concentracion_dirichlet": 10,
+  "concentracion_alternativa": 30.0,
+  "semilla": 20261113,
+  "n_localidades": 66
+ },
+ "resumen": {
+  "n_primeras_10_estables": 5,
+  "correlacion_rangos_mediana": 0.999,
+  "pct_minimo_entre_primeras_10_base": 0.515,
+  "pct_maximo_fuera_de_primeras_10_base": 0.558
+ },
+ "escenarios": {
+  "dirichlet_repo": {
+   "nombre": "dirichlet_repo",
+   "descripcion": "Dirichlet del repositorio (concentración 10, 1000 sim.)",
+   "n_vectores": 1000,
+   "n_primeras_10_estables": 5,
+   "pct_minimo_entre_primeras_10_base": 0.515,
+   "pct_maximo_fuera_de_primeras_10_base": 0.558,
+   "correlacion_rangos_mediana": 0.999,
+   "vectores_con_indice_indefinido": 0
+  },
+  "dirichlet_alt": {
+   "nombre": "dirichlet_alt",
+   "descripcion": "Dirichlet más cercano al base (concentración 30, 1000 sim.)",
+   "n_vectores": 1000,
+   "n_primeras_10_estables": 5,
+   "pct_minimo_entre_primeras_10_base": 0.543,
+   "pct_maximo_fuera_de_primeras_10_base": 0.546,
+   "correlacion_rangos_mediana": 0.9991,
+   "vectores_con_indice_indefinido": 0
+  },
+  "rejilla_gruesa": {
+   "nombre": "rejilla_gruesa",
+   "descripcion": "Rejilla de paso 0.25 (incluye pesos en cero)",
+   "n_vectores": 126,
+   "n_primeras_10_estables": 2,
+   "pct_minimo_entre_primeras_10_base": 0.3413,
+   "pct_maximo_fuera_de_primeras_10_base": 0.5238,
+   "correlacion_rangos_mediana": 0.9508,
+   "vectores_con_indice_indefinido": 0
+  },
+  "rejilla_fina": {
+   "nombre": "rejilla_fina",
+   "descripcion": "Rejilla de paso 0.05 con piso de 0.05 por componente",
+   "n_vectores": 11628,
+   "n_primeras_10_estables": 5,
+   "pct_minimo_entre_primeras_10_base": 0.2829,
+   "pct_maximo_fuera_de_primeras_10_base": 0.7622,
+   "correlacion_rangos_mediana": 0.9546,
+   "vectores_con_indice_indefinido": 0
+  },
+  "pesos_iguales": {
+   "nombre": "pesos_iguales",
+   "descripcion": "Pesos iguales (1/6 cada uno)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 8,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.9568,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_sin_agua_entubada": {
+   "nombre": "sin_sin_agua_entubada",
+   "descripcion": "Sin «sin_agua_entubada» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 6,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.8292,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_marginacion": {
+   "nombre": "sin_marginacion",
+   "descripcion": "Sin «marginacion» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 9,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.9411,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_aislamiento": {
+   "nombre": "sin_aislamiento",
+   "descripcion": "Sin «aislamiento» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 9,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.9615,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_sin_almacenamiento": {
+   "nombre": "sin_sin_almacenamiento",
+   "descripcion": "Sin «sin_almacenamiento» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 9,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.9851,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_sin_drenaje": {
+   "nombre": "sin_sin_drenaje",
+   "descripcion": "Sin «sin_drenaje» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 8,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.9833,
+   "vectores_con_indice_indefinido": 0
+  },
+  "sin_hogares_indigenas": {
+   "nombre": "sin_hogares_indigenas",
+   "descripcion": "Sin «hogares_indigenas» (pesos restantes reescalados)",
+   "n_vectores": 1,
+   "n_primeras_10_estables": 7,
+   "pct_minimo_entre_primeras_10_base": 0.0,
+   "pct_maximo_fuera_de_primeras_10_base": 1.0,
+   "correlacion_rangos_mediana": 0.989,
+   "vectores_con_indice_indefinido": 0
+  }
+ },
+ "redundancia": {
+  "componentes": [
+   "sin_agua_entubada",
+   "marginacion",
+   "aislamiento",
+   "sin_almacenamiento",
+   "sin_drenaje",
+   "hogares_indigenas"
+  ],
+  "matriz_correlacion_rangos": [
+   [
+    1.0,
+    0.43,
+    -0.155,
+    0.194,
+    0.409,
+    0.202
+   ],
+   [
+    0.43,
+    1.0,
+    0.298,
+    0.48,
+    0.631,
+    -0.068
+   ],
+   [
+    -0.155,
+    0.298,
+    1.0,
+    -0.006,
+    0.218,
+    -0.19
+   ],
+   [
+    0.194,
+    0.48,
+    -0.006,
+    1.0,
+    0.284,
+    -0.071
+   ],
+   [
+    0.409,
+    0.631,
+    0.218,
+    0.284,
+    1.0,
+    0.084
+   ],
+   [
+    0.202,
+    -0.068,
+    -0.19,
+    -0.071,
+    0.084,
+    1.0
+   ]
+  ],
+  "pares": [
+   {
+    "a": "marginacion",
+    "b": "sin_drenaje",
+    "rho": 0.631,
+    "n": 66
+   },
+   {
+    "a": "marginacion",
+    "b": "sin_almacenamiento",
+    "rho": 0.48,
+    "n": 66
+   },
+   {
+    "a": "sin_agua_entubada",
+    "b": "marginacion",
+    "rho": 0.43,
+    "n": 66
+   },
+   {
+    "a": "sin_agua_entubada",
+    "b": "sin_drenaje",
+    "rho": 0.409,
+    "n": 66
+   },
+   {
+    "a": "marginacion",
+    "b": "aislamiento",
+    "rho": 0.298,
+    "n": 66
+   },
+   {
+    "a": "sin_almacenamiento",
+    "b": "sin_drenaje",
+    "rho": 0.284,
+    "n": 66
+   },
+   {
+    "a": "aislamiento",
+    "b": "sin_drenaje",
+    "rho": 0.218,
+    "n": 66
+   },
+   {
+    "a": "sin_agua_entubada",
+    "b": "hogares_indigenas",
+    "rho": 0.202,
+    "n": 66
+   },
+   {
+    "a": "sin_agua_entubada",
+    "b": "sin_almacenamiento",
+    "rho": 0.194,
+    "n": 66
+   },
+   {
+    "a": "aislamiento",
+    "b": "hogares_indigenas",
+    "rho": -0.19,
+    "n": 66
+   },
+   {
+    "a": "sin_agua_entubada",
+    "b": "aislamiento",
+    "rho": -0.155,
+    "n": 66
+   },
+   {
+    "a": "sin_drenaje",
+    "b": "hogares_indigenas",
+    "rho": 0.084,
+    "n": 66
+   },
+   {
+    "a": "sin_almacenamiento",
+    "b": "hogares_indigenas",
+    "rho": -0.071,
+    "n": 66
+   },
+   {
+    "a": "marginacion",
+    "b": "hogares_indigenas",
+    "rho": -0.068,
+    "n": 66
+   },
+   {
+    "a": "aislamiento",
+    "b": "sin_almacenamiento",
+    "rho": -0.006,
+    "n": 66
+   }
+  ]
+ },
+ "localidades": [
+  {
+   "cve_loc": "151100041",
+   "nombre": "San Ramón",
+   "rango_base": 1,
+   "pct_simulaciones_en_primeras_10": 0.999,
+   "pct_rejilla_gruesa_en_primeras_10": 0.8175,
+   "pct_rejilla_fina_en_primeras_10": 0.9712,
+   "rango_mediano": 1.0,
+   "rango_p5": 1,
+   "rango_p95": 4
+  },
+  {
+   "cve_loc": "151100037",
+   "nombre": "San Gabriel Ixtla",
+   "rango_base": 2,
+   "pct_simulaciones_en_primeras_10": 0.99,
+   "pct_rejilla_gruesa_en_primeras_10": 0.8651,
+   "pct_rejilla_fina_en_primeras_10": 0.9828,
+   "rango_mediano": 3.0,
+   "rango_p5": 1,
+   "rango_p95": 5
+  },
+  {
+   "cve_loc": "151100108",
+   "nombre": "La Huerta San Agustín",
+   "rango_base": 3,
+   "pct_simulaciones_en_primeras_10": 0.992,
+   "pct_rejilla_gruesa_en_primeras_10": 0.7381,
+   "pct_rejilla_fina_en_primeras_10": 0.9494,
+   "rango_mediano": 3.0,
+   "rango_p5": 1,
+   "rango_p95": 6
+  },
+  {
+   "cve_loc": "151100030",
+   "nombre": "Los Pozos (Pinar de Osorios)",
+   "rango_base": 4,
+   "pct_simulaciones_en_primeras_10": 0.993,
+   "pct_rejilla_gruesa_en_primeras_10": 0.7143,
+   "pct_rejilla_fina_en_primeras_10": 0.9119,
+   "rango_mediano": 3.0,
+   "rango_p5": 2,
+   "rango_p95": 6
+  },
+  {
+   "cve_loc": "151100004",
+   "nombre": "Los Álamos",
+   "rango_base": 5,
+   "pct_simulaciones_en_primeras_10": 0.861,
+   "pct_rejilla_gruesa_en_primeras_10": 0.3889,
+   "pct_rejilla_fina_en_primeras_10": 0.4452,
+   "rango_mediano": 6.0,
+   "rango_p5": 5,
+   "rango_p95": 14
+  },
+  {
+   "cve_loc": "151100087",
+   "nombre": "La Boquilla (Cerro el Cualtenco la Boquilla)",
+   "rango_base": 6,
+   "pct_simulaciones_en_primeras_10": 0.639,
+   "pct_rejilla_gruesa_en_primeras_10": 0.4127,
+   "pct_rejilla_fina_en_primeras_10": 0.4369,
+   "rango_mediano": 7.0,
+   "rango_p5": 3,
+   "rango_p95": 27
+  },
+  {
+   "cve_loc": "151100103",
+   "nombre": "Piedra del Molino",
+   "rango_base": 7,
+   "pct_simulaciones_en_primeras_10": 0.599,
+   "pct_rejilla_gruesa_en_primeras_10": 0.3413,
+   "pct_rejilla_fina_en_primeras_10": 0.2829,
+   "rango_mediano": 9.0,
+   "rango_p5": 6,
+   "rango_p95": 20
+  },
+  {
+   "cve_loc": "151100109",
+   "nombre": "Tres Puentes",
+   "rango_base": 8,
+   "pct_simulaciones_en_primeras_10": 0.608,
+   "pct_rejilla_gruesa_en_primeras_10": 0.5079,
+   "pct_rejilla_fina_en_primeras_10": 0.5851,
+   "rango_mediano": 9.0,
+   "rango_p5": 4,
+   "rango_p95": 28
+  },
+  {
+   "cve_loc": "151100045",
+   "nombre": "Santa Teresa Tiloxtoc",
+   "rango_base": 9,
+   "pct_simulaciones_en_primeras_10": 0.571,
+   "pct_rejilla_gruesa_en_primeras_10": 0.4127,
+   "pct_rejilla_fina_en_primeras_10": 0.7057,
+   "rango_mediano": 10.0,
+   "rango_p5": 7,
+   "rango_p95": 15
+  },
+  {
+   "cve_loc": "151100025",
+   "nombre": "Mesa de Dolores (Mesa de Dolores Segunda Sección)",
+   "rango_base": 10,
+   "pct_simulaciones_en_primeras_10": 0.515,
+   "pct_rejilla_gruesa_en_primeras_10": 0.6825,
+   "pct_rejilla_fina_en_primeras_10": 0.8791,
+   "rango_mediano": 10.0,
+   "rango_p5": 3,
+   "rango_p95": 21
+  },
+  {
+   "cve_loc": "151100118",
+   "nombre": "Santo Tomás el Pedregal",
+   "rango_base": 11,
+   "pct_simulaciones_en_primeras_10": 0.52,
+   "pct_rejilla_gruesa_en_primeras_10": 0.5238,
+   "pct_rejilla_fina_en_primeras_10": 0.7622,
+   "rango_mediano": 10.0,
+   "rango_p5": 5,
+   "rango_p95": 19
+  },
+  {
+   "cve_loc": "151100116",
+   "nombre": "Gallinas Blancas",
+   "rango_base": 12,
+   "pct_simulaciones_en_primeras_10": 0.558,
+   "pct_rejilla_gruesa_en_primeras_10": 0.2302,
+   "pct_rejilla_fina_en_primeras_10": 0.1155,
+   "rango_mediano": 10.0,
+   "rango_p5": 5,
+   "rango_p95": 24
+  },
+  {
+   "cve_loc": "151100003",
+   "nombre": "El Aguacate",
+   "rango_base": 13,
+   "pct_simulaciones_en_primeras_10": 0.31,
+   "pct_rejilla_gruesa_en_primeras_10": 0.2937,
+   "pct_rejilla_fina_en_primeras_10": 0.2614,
+   "rango_mediano": 12.0,
+   "rango_p5": 7,
+   "rango_p95": 19
+  },
+  {
+   "cve_loc": "151100019",
+   "nombre": "Godínez Tehuastepec",
+   "rango_base": 14,
+   "pct_simulaciones_en_primeras_10": 0.207,
+   "pct_rejilla_gruesa_en_primeras_10": 0.2619,
+   "pct_rejilla_fina_en_primeras_10": 0.2821,
+   "rango_mediano": 15.0,
+   "rango_p5": 6,
+   "rango_p95": 23
+  },
+  {
+   "cve_loc": "151100101",
+   "nombre": "Mesa de Dolores Primera Sección (Mesa del Rayo)",
+   "rango_base": 15,
+   "pct_simulaciones_en_primeras_10": 0.214,
+   "pct_rejilla_gruesa_en_primeras_10": 0.1984,
+   "pct_rejilla_fina_en_primeras_10": 0.1502,
+   "rango_mediano": 15.0,
+   "rango_p5": 6,
+   "rango_p95": 25
+  },
+  {
+   "cve_loc": "151100063",
+   "nombre": "Mesa Rica (La Finca)",
+   "rango_base": 16,
+   "pct_simulaciones_en_primeras_10": 0.028,
+   "pct_rejilla_gruesa_en_primeras_10": 0.1508,
+   "pct_rejilla_fina_en_primeras_10": 0.0172,
+   "rango_mediano": 18.0,
+   "rango_p5": 11,
+   "rango_p95": 31
+  },
+  {
+   "cve_loc": "151100017",
+   "nombre": "Rancho Espinos",
+   "rango_base": 17,
+   "pct_simulaciones_en_primeras_10": 0.102,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0794,
+   "pct_rejilla_fina_en_primeras_10": 0.0021,
+   "rango_mediano": 18.0,
+   "rango_p5": 10,
+   "rango_p95": 38
+  },
+  {
+   "cve_loc": "151100029",
+   "nombre": "Peña Blanca",
+   "rango_base": 18,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 18.0,
+   "rango_p5": 13,
+   "rango_p95": 30
+  },
+  {
+   "cve_loc": "151100007",
+   "nombre": "La Candelaria",
+   "rango_base": 19,
+   "pct_simulaciones_en_primeras_10": 0.061,
+   "pct_rejilla_gruesa_en_primeras_10": 0.3175,
+   "pct_rejilla_fina_en_primeras_10": 0.3133,
+   "rango_mediano": 20.0,
+   "rango_p5": 10,
+   "rango_p95": 31
+  },
+  {
+   "cve_loc": "151100039",
+   "nombre": "San Juan Atezcapan",
+   "rango_base": 20,
+   "pct_simulaciones_en_primeras_10": 0.006,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0317,
+   "pct_rejilla_fina_en_primeras_10": 0.0165,
+   "rango_mediano": 21.0,
+   "rango_p5": 14,
+   "rango_p95": 29
+  },
+  {
+   "cve_loc": "151100114",
+   "nombre": "El Trompillo",
+   "rango_base": 21,
+   "pct_simulaciones_en_primeras_10": 0.121,
+   "pct_rejilla_gruesa_en_primeras_10": 0.3968,
+   "pct_rejilla_fina_en_primeras_10": 0.4666,
+   "rango_mediano": 20.0,
+   "rango_p5": 7,
+   "rango_p95": 36
+  },
+  {
+   "cve_loc": "151100018",
+   "nombre": "El Fresno (El Fresno la Compañía)",
+   "rango_base": 22,
+   "pct_simulaciones_en_primeras_10": 0.001,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0159,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 23.0,
+   "rango_p5": 14,
+   "rango_p95": 35
+  },
+  {
+   "cve_loc": "151100015",
+   "nombre": "Cuadrilla de Dolores",
+   "rango_base": 23,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 24.0,
+   "rango_p5": 19,
+   "rango_p95": 30
+  },
+  {
+   "cve_loc": "151100046",
+   "nombre": "Los Saucos",
+   "rango_base": 24,
+   "pct_simulaciones_en_primeras_10": 0.019,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0873,
+   "pct_rejilla_fina_en_primeras_10": 0.0182,
+   "rango_mediano": 27.0,
+   "rango_p5": 14,
+   "rango_p95": 38
+  },
+  {
+   "cve_loc": "151100083",
+   "nombre": "Atesquelites (Tres Quelites)",
+   "rango_base": 25,
+   "pct_simulaciones_en_primeras_10": 0.038,
+   "pct_rejilla_gruesa_en_primeras_10": 0.2302,
+   "pct_rejilla_fina_en_primeras_10": 0.1722,
+   "rango_mediano": 29.5,
+   "rango_p5": 12,
+   "rango_p95": 42
+  },
+  {
+   "cve_loc": "151100038",
+   "nombre": "San Gaspar",
+   "rango_base": 26,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 29.0,
+   "rango_p5": 18,
+   "rango_p95": 48
+  },
+  {
+   "cve_loc": "151100002",
+   "nombre": "San Mateo Acatitlán",
+   "rango_base": 27,
+   "pct_simulaciones_en_primeras_10": 0.003,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0794,
+   "pct_rejilla_fina_en_primeras_10": 0.0193,
+   "rango_mediano": 29.0,
+   "rango_p5": 18,
+   "rango_p95": 46
+  },
+  {
+   "cve_loc": "151100043",
+   "nombre": "Santa Magdalena Tiloxtoc",
+   "rango_base": 28,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 30.0,
+   "rango_p5": 22,
+   "rango_p95": 37
+  },
+  {
+   "cve_loc": "151100011",
+   "nombre": "Cerro Gordo",
+   "rango_base": 29,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 30.0,
+   "rango_p5": 21,
+   "rango_p95": 42
+  },
+  {
+   "cve_loc": "151100031",
+   "nombre": "Santa María Pipioltepec (Pipioltepec)",
+   "rango_base": 30,
+   "pct_simulaciones_en_primeras_10": 0.009,
+   "pct_rejilla_gruesa_en_primeras_10": 0.127,
+   "pct_rejilla_fina_en_primeras_10": 0.04,
+   "rango_mediano": 31.0,
+   "rango_p5": 17,
+   "rango_p95": 44
+  },
+  {
+   "cve_loc": "151100034",
+   "nombre": "Rincón de Estradas",
+   "rango_base": 31,
+   "pct_simulaciones_en_primeras_10": 0.001,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0079,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 30.0,
+   "rango_p5": 18,
+   "rango_p95": 48
+  },
+  {
+   "cve_loc": "151100010",
+   "nombre": "Cerro Colorado",
+   "rango_base": 32,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0159,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 31.0,
+   "rango_p5": 19,
+   "rango_p95": 43
+  },
+  {
+   "cve_loc": "151100094",
+   "nombre": "Tierra Grande (La Loma)",
+   "rango_base": 33,
+   "pct_simulaciones_en_primeras_10": 0.006,
+   "pct_rejilla_gruesa_en_primeras_10": 0.2302,
+   "pct_rejilla_fina_en_primeras_10": 0.1278,
+   "rango_mediano": 31.0,
+   "rango_p5": 15,
+   "rango_p95": 45
+  },
+  {
+   "cve_loc": "151100097",
+   "nombre": "El Arco",
+   "rango_base": 34,
+   "pct_simulaciones_en_primeras_10": 0.016,
+   "pct_rejilla_gruesa_en_primeras_10": 0.1032,
+   "pct_rejilla_fina_en_primeras_10": 0.0187,
+   "rango_mediano": 32.0,
+   "rango_p5": 14,
+   "rango_p95": 52
+  },
+  {
+   "cve_loc": "151100102",
+   "nombre": "La Palma",
+   "rango_base": 35,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0714,
+   "pct_rejilla_fina_en_primeras_10": 0.0001,
+   "rango_mediano": 33.0,
+   "rango_p5": 20,
+   "rango_p95": 43
+  },
+  {
+   "cve_loc": "151100113",
+   "nombre": "Las Ahujas",
+   "rango_base": 36,
+   "pct_simulaciones_en_primeras_10": 0.005,
+   "pct_rejilla_gruesa_en_primeras_10": 0.127,
+   "pct_rejilla_fina_en_primeras_10": 0.0184,
+   "rango_mediano": 34.0,
+   "rango_p5": 16,
+   "rango_p95": 48
+  },
+  {
+   "cve_loc": "151100098",
+   "nombre": "Barrio de Guadalupe",
+   "rango_base": 37,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0873,
+   "pct_rejilla_fina_en_primeras_10": 0.0146,
+   "rango_mediano": 36.0,
+   "rango_p5": 20,
+   "rango_p95": 55
+  },
+  {
+   "cve_loc": "151100008",
+   "nombre": "El Castellano",
+   "rango_base": 38,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0476,
+   "pct_rejilla_fina_en_primeras_10": 0.0012,
+   "rango_mediano": 37.0,
+   "rango_p5": 21,
+   "rango_p95": 51
+  },
+  {
+   "cve_loc": "151100023",
+   "nombre": "El Manzano",
+   "rango_base": 39,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 41.0,
+   "rango_p5": 27,
+   "rango_p95": 58
+  },
+  {
+   "cve_loc": "151100082",
+   "nombre": "Mesa de Palomas",
+   "rango_base": 40,
+   "pct_simulaciones_en_primeras_10": 0.002,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0556,
+   "pct_rejilla_fina_en_primeras_10": 0.0071,
+   "rango_mediano": 43.0,
+   "rango_p5": 21,
+   "rango_p95": 55
+  },
+  {
+   "cve_loc": "151100013",
+   "nombre": "Loma Bonita",
+   "rango_base": 41,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0079,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 42.0,
+   "rango_p5": 33,
+   "rango_p95": 53
+  },
+  {
+   "cve_loc": "151100047",
+   "nombre": "Tenantongo",
+   "rango_base": 42,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 44.0,
+   "rango_p5": 33,
+   "rango_p95": 52
+  },
+  {
+   "cve_loc": "151100091",
+   "nombre": "Escalerillas",
+   "rango_base": 43,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 45.0,
+   "rango_p5": 34,
+   "rango_p95": 55
+  },
+  {
+   "cve_loc": "151100111",
+   "nombre": "Colonia Valle Escondido",
+   "rango_base": 44,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 45.0,
+   "rango_p5": 32,
+   "rango_p95": 56
+  },
+  {
+   "cve_loc": "151100092",
+   "nombre": "Tehuastepec (San José Tehuastepec)",
+   "rango_base": 45,
+   "pct_simulaciones_en_primeras_10": 0.002,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0714,
+   "pct_rejilla_fina_en_primeras_10": 0.0045,
+   "rango_mediano": 46.0,
+   "rango_p5": 26,
+   "rango_p95": 57
+  },
+  {
+   "cve_loc": "151100032",
+   "nombre": "San José Potrerillos (Potrerillos)",
+   "rango_base": 46,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0238,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 46.0,
+   "rango_p5": 29,
+   "rango_p95": 61
+  },
+  {
+   "cve_loc": "151100024",
+   "nombre": "Mesa de Jaimes",
+   "rango_base": 47,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 48.0,
+   "rango_p5": 32,
+   "rango_p95": 60
+  },
+  {
+   "cve_loc": "151100055",
+   "nombre": "Casas Viejas",
+   "rango_base": 48,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 47.0,
+   "rango_p5": 38,
+   "rango_p95": 54
+  },
+  {
+   "cve_loc": "151100022",
+   "nombre": "Loma de Rodríguez",
+   "rango_base": 49,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0397,
+   "pct_rejilla_fina_en_primeras_10": 0.0006,
+   "rango_mediano": 49.0,
+   "rango_p5": 33,
+   "rango_p95": 58
+  },
+  {
+   "cve_loc": "151100040",
+   "nombre": "San Nicolás Tolentino",
+   "rango_base": 50,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 50.0,
+   "rango_p5": 35,
+   "rango_p95": 56
+  },
+  {
+   "cve_loc": "151100042",
+   "nombre": "San Simón el Alto",
+   "rango_base": 51,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 49.0,
+   "rango_p5": 39,
+   "rango_p95": 57
+  },
+  {
+   "cve_loc": "151100099",
+   "nombre": "Las Joyas",
+   "rango_base": 52,
+   "pct_simulaciones_en_primeras_10": 0.001,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0476,
+   "pct_rejilla_fina_en_primeras_10": 0.0016,
+   "rango_mediano": 50.0,
+   "rango_p5": 27,
+   "rango_p95": 60
+  },
+  {
+   "cve_loc": "151100020",
+   "nombre": "La Laguna",
+   "rango_base": 53,
+   "pct_simulaciones_en_primeras_10": 0.003,
+   "pct_rejilla_gruesa_en_primeras_10": 0.1111,
+   "pct_rejilla_fina_en_primeras_10": 0.0184,
+   "rango_mediano": 51.0,
+   "rango_p5": 27,
+   "rango_p95": 60
+  },
+  {
+   "cve_loc": "151100012",
+   "nombre": "Colorines",
+   "rango_base": 54,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0079,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 50.0,
+   "rango_p5": 37,
+   "rango_p95": 59
+  },
+  {
+   "cve_loc": "151100001",
+   "nombre": "Valle de Bravo",
+   "rango_base": 55,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0159,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 53.0,
+   "rango_p5": 37,
+   "rango_p95": 62
+  },
+  {
+   "cve_loc": "151100009",
+   "nombre": "El Cerrillo (San José el Cerrillo)",
+   "rango_base": 56,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0159,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 56.0,
+   "rango_p5": 40,
+   "rango_p95": 62
+  },
+  {
+   "cve_loc": "151100048",
+   "nombre": "La Volanta",
+   "rango_base": 57,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 56.0,
+   "rango_p5": 46,
+   "rango_p95": 61
+  },
+  {
+   "cve_loc": "151100112",
+   "nombre": "Monte Alto",
+   "rango_base": 58,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 56.0,
+   "rango_p5": 36,
+   "rango_p95": 64
+  },
+  {
+   "cve_loc": "151100028",
+   "nombre": "Los Pelillos",
+   "rango_base": 59,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 58.0,
+   "rango_p5": 49,
+   "rango_p95": 62
+  },
+  {
+   "cve_loc": "151100110",
+   "nombre": "Colonia Rincón Villa del Valle",
+   "rango_base": 60,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 58.0,
+   "rango_p5": 40,
+   "rango_p95": 65
+  },
+  {
+   "cve_loc": "151100124",
+   "nombre": "Colonia Emiliano Zapata",
+   "rango_base": 61,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0079,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 62.0,
+   "rango_p5": 51,
+   "rango_p95": 65
+  },
+  {
+   "cve_loc": "151100088",
+   "nombre": "El Durazno",
+   "rango_base": 62,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 62.0,
+   "rango_p5": 56,
+   "rango_p95": 65
+  },
+  {
+   "cve_loc": "151100021",
+   "nombre": "Loma de Chihuahua",
+   "rango_base": 63,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 63.0,
+   "rango_p5": 54,
+   "rango_p95": 65
+  },
+  {
+   "cve_loc": "151100104",
+   "nombre": "Rancho Avándaro Country Club",
+   "rango_base": 64,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 63.0,
+   "rango_p5": 51,
+   "rango_p95": 66
+  },
+  {
+   "cve_loc": "151100119",
+   "nombre": "Los Tizates",
+   "rango_base": 65,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 64.0,
+   "rango_p5": 59,
+   "rango_p95": 66
+  },
+  {
+   "cve_loc": "151100036",
+   "nombre": "San Antonio",
+   "rango_base": 66,
+   "pct_simulaciones_en_primeras_10": 0.0,
+   "pct_rejilla_gruesa_en_primeras_10": 0.0,
+   "pct_rejilla_fina_en_primeras_10": 0.0,
+   "rango_mediano": 65.0,
+   "rango_p5": 62,
+   "rango_p95": 66
+  }
+ ]
+}
