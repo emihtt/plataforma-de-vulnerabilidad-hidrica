@@ -104,6 +104,17 @@
    "estado": "ok",
    "usada_en": "Pronóstico oficial en Agua ahora",
    "nota": "Se descarga al correr el pipeline, no al abrir la aplicación; la pantalla oculta los días que ya pasaron."
+  },
+  "sentinel2_embalse": {
+   "nombre": "Sentinel-2 nivel 2A, reflectancia de superficie (bandas B3 y B11)",
+   "institucion": "Programa Copernicus de la Unión Europea, Agencia Espacial Europea (ESA)",
+   "url": "https://dataspace.copernicus.eu/",
+   "fecha_dato": "2019-01 a 2026-10",
+   "fecha_descarga": "2026-11-28",
+   "licencia": "Datos libres y abiertos de Copernicus Sentinel. Contiene datos modificados de Copernicus Sentinel (2019-2026).",
+   "estado": "ok",
+   "usada_en": "Contexto hídrico: superficie mensual del embalse vista por satélite (exploratorio)",
+   "nota": "Imágenes procesadas por el equipo en Google Earth Engine; el método y sus límites están en la nota metodológica 0.1. La fecha de descarga es la de entrega del archivo procesado. Este archivo no lo genera el pipeline del repositorio."
   }
  }
 }

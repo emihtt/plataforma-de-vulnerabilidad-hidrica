@@ -55,6 +55,7 @@ Se publica únicamente `dist/`, con la base `/plataforma-de-vulnerabilidad-hidri
 | Almacenamiento de la presa | Conagua, reporte diario de almacenamiento del Sistema Cutzamala | Datos abiertos del Gobierno de México |
 | Pronóstico por municipio | Servicio Meteorológico Nacional (Conagua) | Datos abiertos del Gobierno de México |
 | Mapa base con conexión | OpenFreeMap, OpenMapTiles | Datos de OpenStreetMap |
+| Superficie mensual del embalse (exploratorio) | Sentinel-2 nivel 2A, programa Copernicus (ESA); procesado por el equipo | Datos libres y abiertos; contiene datos modificados de Copernicus Sentinel (2019-2026) |
 | Unidades hidrográficas modeladas | HydroBASINS v1c, niveles 6 y 12 (HydroSHEDS / WWF) | Términos incluidos en `public/licencias/` |
 
 Las instituciones aparecen como fuente de los datos. Ninguna participa en este proyecto ni lo avala.
