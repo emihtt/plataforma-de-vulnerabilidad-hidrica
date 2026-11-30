@@ -4,10 +4,10 @@
         "anio_base": 2019,
         "n_espejos_base": 793,
         "ha_base": 8943.409,
-        "n_espejos_2026": 824,
-        "ha_2026": 8722.325,
-        "dif_n": 31,
-        "dif_ha": -221.084
+        "n_espejos_2026": 819,
+        "ha_2026": 8716.0,
+        "dif_n": 26,
+        "dif_ha": -227.409
     },
     {
         "id_unidad": "hb12-7120841740",
@@ -74,10 +74,10 @@
         "anio_base": 2019,
         "n_espejos_base": 6,
         "ha_base": 3.826,
-        "n_espejos_2026": 13,
-        "ha_2026": 9.04,
-        "dif_n": 7,
-        "dif_ha": 5.214
+        "n_espejos_2026": 8,
+        "ha_2026": 2.715,
+        "dif_n": 2,
+        "dif_ha": -1.111
     },
     {
         "id_unidad": "hb12-7120843500",
